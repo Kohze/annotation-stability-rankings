@@ -2,7 +2,7 @@
 
 Robin Gounder (Vaionex Corporation) and Samuel Schmidt (Vaionex Corporation and Cornell University)
 
-**[Read the paper (PDF)](The%20choice%20of%20starting%20gene%20pairs%20can%20reverse%20the%20stability%20ranking%20of%20two%20annotations.pdf)** · [Editable manuscript](manuscript/article.tex) · [Build instructions](manuscript/README.md) · [Immutable release](https://github.com/Kohze/annotation-stability-rankings/releases/tag/preprint-v1)
+**[Read the paper (PDF)](The%20choice%20of%20starting%20gene%20pairs%20can%20reverse%20the%20stability%20ranking%20of%20two%20annotations.pdf)** · [Zenodo](https://doi.org/10.5281/zenodo.25732234) · [Editable manuscript](manuscript/article.tex) · [Build instructions](manuscript/README.md) · [Immutable release](https://github.com/Kohze/annotation-stability-rankings/releases/tag/preprint-v1.1)
 
 ## Abstract
 

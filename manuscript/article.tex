@@ -1,0 +1,91 @@
+\input{layout}
+\newcommand{\running}{Gounder and Schmidt\enspace\textperiodcentered\enspace Research Article}
+\hypersetup{pdftitle={\papertitle},pdfauthor={Robin Gounder and Samuel Schmidt},pdfsubject={Research article}}
+\begin{document}
+\frontmatter{Research Article}
+\phantomsection\addcontentsline{toc}{section}{Abstract}
+\begin{abstract}
+\setlength{\parindent}{0pt}\noindent
+Which of two gene annotations appears more stable after an update can depend on the comparisons admitted before it. We followed the same RNA sequencing coverage through 25 GENCODE releases using full and basic exon definitions. Across 598 contrasts, the full model reversed 62.75 more gene-pair orders per million than the basic model between releases 26 and 50 when both models initially agreed on direction. When each model was evaluated on its own initial comparisons, the full model instead had 114.01 fewer reversals per million. Pairs with opposite initial directions accounted for half the shift despite representing only 0.023\% of full-model starts. The ranking switched in all 24 intervals ending at release 50 but in only five of 24 adjacent updates. Additional tissue studies ranged from no switches to all 24. Pooling comparisons from six heart donors yielded 18 switches, all of which disappeared in four of six single-donor omissions. Reporting the starting comparisons and their subsequent availability is therefore essential to interpreting a stability ranking.
+\end{abstract}
+{\small\textbf{Keywords}\quad gene annotation, benchmarking, RNA sequencing, GENCODE, sample selection\par}
+\mainhead{Introduction}
+Comparisons of gene annotations often begin with a shared set of sequencing reads. Even with this common starting material, two annotations can support different conclusions about which of two genes responds more strongly to a change in condition. If stability is assessed by counting how often those conclusions reverse after an update, the annotations therefore enter the comparison with different sets of results at risk.
+
+Changes to gene definitions affect expression estimates \cite{24564364,35354358} and can alter the outcome of differential expression analyses \cite{34625021}, with further variation introduced by changes to the genome assembly \cite{38834072}. In benchmarks of computational methods, the composition of the test set can itself influence the ranking of the methods \cite{31221194,30523263,30700735}. For an annotation benchmark the two issues are coupled, because the gene model under evaluation also determines which comparisons qualify for inclusion. Even a small group of pairs on which the models initially disagree could influence the ranking if those pairs are particularly likely to reverse.
+
+We compared the full set of annotated exons with the subset designated basic by GENCODE \cite{39565199,43150864}, holding genomic coverage and the assembly fixed across 25 releases. For each interval between releases, we measured how often each model reversed its own earlier conclusions and repeated the calculation for conclusions that both models initially shared. This design allows us to distinguish persistence from the effects of selection without assuming that either annotation gives the biologically correct ordering.
+\clearpage
+\mainhead{Results}
+\subhead{Two reasonable starting populations give opposite rankings}
+Across the 598 contrasts contributed by the three primary studies, we admitted a starting comparison when two gene effects differed by at least 0.5 log$_2$ units in the same direction in both halves of a contrast. We counted each pair once per contrast and scored a reversal if the difference reached the same margin in the opposite direction at the destination.
+
+\fig{1}{The change in ranking from release 26 to 50 comes from two small groups of pairs}{\textbf{a}, Shared pairs have the same initial direction under both models, whereas each model's own set comprises all comparisons for which it supported a direction. \textbf{b}, Difference in rates per million, with positive values indicating more reversals under the full definition. Intermediate bars show successive contributions from changing denominators, including pairs with opposite starting directions and adding pairs supported by only one model. Totals use unrounded contributions.}
+
+Among 11,948,913,717 common starts, 5,586,628 reversed under the full model and 4,836,788 under basic. Expanding each population to all its own starts gave 6,226,600 reversals among 12,370,933,486 full-model comparisons and 7,655,887 among 12,401,542,381 basic comparisons (Fig. 1a). Thus the full model had the higher rate when both models started from the same conclusions and the lower rate when each was evaluated on its own conclusions. This change in ranking occurred in each primary study separately.
+\clearpage
+\subhead{The final release gives a distinctive result}
+Changing the starting population switched the sign of the rate difference in 172 of the 300 intervals (Fig. 2a), with five switches in the direction opposite to Fig. 1. The frequency rose from six of the 22 intervals ending at release 48 to 14 of 23 ending at release 49 and 24 of 24 ending at release 50. Only five adjacent updates showed a switch. Equal weighting of the three studies yielded 153 switches overall, retaining all 24 ending at release 50.
+
+\fig{2}{Destination and sample partition determine how often the ranking changes}{\textbf{a}, Each cell represents an earlier and a later release in the pooled primary studies, with the column for release 50 outlined. \textbf{b}, Counts for that column in five additional groups under each of three balanced splits. Ties remain in the denominator, and the colour scale spans 0 to 24.}
+
+A separate blood study gave 24 switches in the final column, five on adjacent updates and 125 overall. In four-person tissue contrasts the outcome depended on how the same donors were divided (Fig. 2b). Muscle showed no switches, with at least one comparison tied in every interval ending at release 50 for the first two splits. In one skin quartet, the three divisions of the same four people gave 23, 24 and zero switches.
+\clearpage
+\subhead{Opposite starting directions are rare and consequential}
+At release 26 the two models supported opposite directions in 2,900,703 instances. Among these pairs the reversal rate was 9.45\% under the full model and 47.63\% under basic, yet in only 40 instances did both models exchange directions. Most of the excess reversals under basic arose when the models converged on the direction originally assigned by the full model, as they did in 1,366,132 instances.
+
+Changing the denominators alone reduced the difference in reversal rates by 1.18 per million. The much larger contributions came from reversals among opposite starts ($-89.24$) and starts supported by only one model ($-86.34$) (Fig. 1b). Even excluding opposite starts, retaining the comparisons supported by just one model would have produced a difference of $-24.77$ per million.
+
+\subhead{Removing future eligibility information}
+As the main panel required persistent coding status and measurable signal throughout the series, we repeated the analysis using only information available at the starting release, retaining both expression definitions and both sample halves. We either counted comparisons that became unavailable at the destination as unconfirmed or excluded them from the denominator. Both conventions yielded 175 switches across the 300 intervals, including all 24 ending at release 50 and five adjacent updates.
+
+For release 26 to 50, the starting panel contained 12,220,359,998 shared comparisons, of which 198,100,853 became unavailable. Retaining these comparisons gave differences of $+61.61$ and $-113.55$ per million on common and separate starts, respectively, compared with $+62.63$ and $-115.41$ after exclusion. Although both conventions gave the same ranking, neither identifies the missing outcomes. When we allowed those outcomes to vary arbitrarily, the conservative bounds could no longer establish a switch for any of the 24 pooled comparisons ending at release 50.
+
+\subhead{Removing individual genes, chromosomes or repeat visits}
+For each of the 24 intervals ending at release 50, we omitted each of the 15,529 genes contributing a supported start in turn, deleting its pairs and recomputing the denominators. All 372,696 omissions preserved the switch. Removing one chromosome at a time, including the mitochondrial chromosome, preserved 599 of 600 switches. The exception was chromosome 8 for release 49 to 50, where the difference on separate starts became $+0.74$ per million compared with $+51.25$ on matched starts. These perturbations reuse the same observations.
+
+As one blood series assigned separate identifiers to pre- and post-treatment draws, we removed all three post-treatment identifiers and rebuilt the splits. The fixed panel then gave differences of $+62.70$ and $-116.66$ per million for release 26 to 50, with the number of switches unchanged at 172 overall and 24 in the final column.
+\clearpage
+\subhead{A pooled switch can depend on one donor}
+We extended the analysis to six ENCODE heart donors \cite{32728249,35474001}, comparing left ventricle with right atrium or auricular region using the pooled strand measurements from the selective verification study \cite{MSB}. We admitted genes at the start and applied the signal cutoff using each release's own comprehensive total. Across all 15 quartets and all three divisions of each, summing the two models' reversal counts across splits reproduced all 39 panel and interval totals independently checked in that study.
+
+\fig{3}{Dependence of the heart result on the starting release and the donors}{\textbf{a}, Rates retain unavailable comparisons in the denominator. Separate vertical scales distinguish the large positive differences at early origins from smaller differences around zero at later origins. \textbf{b}, Coloured cells mark a strict switch and pale cells indicate no switch. Each omission removes all quartets containing the indicated donor, numbered in the fixed verification order. The six omission analyses therefore overlap.}
+
+Pooling the 45 allocations yielded 18 switches across 300 intervals, all beginning at releases 29 through 46 and ending at release 50 (Fig. 3). The comparison from 26 to 50 yielded differences of $+34.54$ and $+32.17$ per million and no switch in any allocation. Of the 24 pooled adjacent comparisons, 22 tied and none switched. Excluding unavailable starts left the pooled switch count unchanged.
+
+Even in the final column, 36 of the 45 individual allocations showed no switch. Omitting one donor eliminated every pooled switch in four of the six analyses, while the other two omissions left 18 and 21 switches. Repetition across release intervals can therefore mask dependence on a few individuals.
+\clearpage
+\mainhead{Discussion}
+A laboratory considering a change of pipeline may want to know how often an update overturns conclusions that both pipelines originally supported. For this purpose, restricting the comparison to shared starts gives the two models the same decisions to defend. A group maintaining an established pipeline faces a different problem when it budgets for reviewing published results. Its workload depends on the fraction of all decisions reached under its own model that will need to be revisited.
+
+The consistency of the switches across all 24 intervals ending at the final release reflects a shared destination. Carrying each origin's release-49 status forward would have anticipated only 14 of the 23 eligible switches at release 50, even with access to genes selected using the full release history. The final column therefore offers less independent evidence than 24 separate replications would provide. The external data also show how sharply the outcome can vary across partitions of the same four samples.
+
+Using exon unions makes the measurement transparent at the expense of transcript-level information \cite{26559532}. Holding coverage fixed isolates the effect of altered intervals, whereas remapping reads, changing effective lengths or aggregating transcript estimates differently could yield other rankings. Even a genuine gain in biological accuracy could reduce stability. We therefore recommend accompanying a ranking with the two starting populations, their overlap, the frequency of opposite directions and the losses at the destination.
+
+\mainhead{Methods}
+\subhead{Inputs and contrasts}
+The primary inputs were \Acc{GSE60424}, \Acc{GSE107011} and \Acc{GSE120795} \cite{25314013,30726743,30528453,31015567}. We compared every pair of labels, giving 21 and 406 blood contrasts with shared identifiers and 171 tissue contrasts using samples within each label. We ordered identifiers by a deterministic hash of study and identifier and split after the integer half, using the same ordering for matched labels and dividing each tissue atlas label separately. In \Acc{GSE133822} we compared CD4 and CD8 cells separately with monocytes in the same 15 complete units split seven and eight \cite{31484735}.
+
+We also used airway cultures from \Acc{GSE52778}, paired trained-leg samples from \Acc{GSE60590} and paired skin samples from \Acc{GSE67785} \cite{24926665,25484259,27657503,26251673}. We retained the first four numeric identifiers for muscle and the first twelve for skin in complete single-run quartets. The skin comparison was exploratory and followed inspection of the muscle results.
+\clearpage
+\subhead{Measurement and direction}
+We integrated the same recount3 coverage tracks \cite{34844637} over merged exon intervals on GRCh38 for each GENCODE release from 26 to 50. The full model uses all annotated exons and the basic model uses exons tagged as basic in the same files. To keep the measurement scale fixed across updates, we divided by the release-26 sum of recount3 coverage over 63,437 identifiers shared with release 29 and multiplied by a million. Of 19,484 persistently coding identifiers, we retained those with scaled coverage at least one in every sample in the contrast under both definitions throughout the series. In the alternative panel we required coding status and signal only at the origin and assessed availability again at the destination using the same identifier and locus.
+
+For each half, the gene effect was the difference in mean log$_2$ scaled signal between labels. A gene pair received a positive direction if its effect difference was at least the margin in both halves, a negative direction if it was at most the negative margin in both and zero otherwise. The primary margin was 0.5, but the pooled fixed panel also switched in all 24 intervals ending at release 50 when we used margins of 0.25 and 1.
+
+\subhead{Decomposition and missing outcomes}
+Let $N_F,N_B$ denote the numbers of comparisons supported at the origin under the full and basic definitions and $H$ the number with a common starting direction. For each model $m$ let $h_m,o_m,s_m$ count reversals of common, opposite and model-specific starts. The matched difference is $M=(h_F-h_B)/H$. We express the separate difference as
+\[
+ D=M+\left(\frac{h_F}{N_F}-\frac{h_B}{N_B}-M\right)
+ +\left(\frac{o_F}{N_F}-\frac{o_B}{N_B}\right)
+ +\left(\frac{s_F}{N_F}-\frac{s_B}{N_B}\right).
+\]
+We pooled counts across contrasts before calculating both rates per million. A strict switch requires $DM<0$, with ties retained in the denominator of intervals.
+
+With origin-only eligibility, let $L_F,L_B,L_H$ count unavailable starts in the three populations. For rates retaining those starts, conservative lower and upper bounds are $D-L_B/N_B$ and $D+L_F/N_F$ for the separate difference, and $M\pm L_H/H$ for the shared one. These bounds allow the missing outcomes to vary separately, so the two extremes need not be jointly attainable.
+
+\subhead{Data and code availability}
+The accessions above identify the input studies. The selective verification study \cite{MSB} uses the five smaller quartets to determine which measurements must be retrieved for the origin-only analysis, providing a computational cross-check on the same samples. The accompanying tables include all interval differences, partition results and contributions, with code to reconstruct counts and generate all three figures.
+\clearpage
+\smallbib\input{references}\closebib
+\end{document}

@@ -1,0 +1,2 @@
+level,cut,origin,target,full,basic,shared,opposite,switch_f,switch_b,shared_f,shared_b,shared_both,opp_f,opp_b,to_full,to_basic,unchanged,exchange,new_opposite,ambig,panel,all_difference,common_difference,except_opp_difference,flip,more_full,more_full_common,tied
+pairs,0.5,26,50,12370933486,12401542381,11948913717,2900703,6226600,7655887,5586628,4836788,4397342,274140,1381579,1366132,271022,800856,40,781572,462653,primary,-114.008462393,62.7538216242,-24.7701825216,True,False,True,False

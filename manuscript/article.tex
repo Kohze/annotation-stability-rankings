@@ -85,7 +85,10 @@ We pooled counts across contrasts before calculating both rates per million. A s
 With origin-only eligibility, let $L_F,L_B,L_H$ count unavailable starts in the three populations. For rates retaining those starts, conservative lower and upper bounds are $D-L_B/N_B$ and $D+L_F/N_F$ for the separate difference, and $M\pm L_H/H$ for the shared one. These bounds allow the missing outcomes to vary separately, so the two extremes need not be jointly attainable.
 
 \subhead{Data and code availability}
-The accessions above identify the input studies. The selective verification study \cite{MSB} uses the five smaller quartets to determine which measurements must be retrieved for the origin-only analysis, providing a computational cross-check on the same samples. The accompanying tables include all interval differences, partition results and contributions, with code to reconstruct counts and generate all three figures.
+The accessions above identify the input studies. The selective verification study \cite{MSB} uses the five smaller quartets to determine which measurements must be retrieved for the origin-only analysis, providing a computational cross-check on the same samples. The figure tables report the counts and differences by interval. The accompanying Python script checks the two primary rate contrasts from these counts. The full processing workflow is outside this release.
+
+\subhead{AI assistance}
+OpenAI Codex assisted with study design, literature review, programming, data analysis, figure preparation, interpretation and manuscript drafting and revision.
 \clearpage
 \smallbib\input{references}\closebib
 \end{document}
